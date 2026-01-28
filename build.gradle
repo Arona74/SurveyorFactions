@@ -1,0 +1,63 @@
+plugins {
+	id "maven-publish"
+	alias libs.plugins.loom
+}
+
+version = modVersion
+group = project.group
+base.archivesName = modId
+
+repositories {
+	mavenLocal()
+	maven { url = "https://repo.sleeping.town/" }
+	maven { url = "https://api.modrinth.com/maven" }
+	flatDir {
+		dirs '/libs'
+	}
+}
+
+dependencies {
+	minecraft libs.mc
+	mappings variantOf(libs.yarn) { classifier "v2" }
+	modImplementation libs.fl
+	modImplementation libs.fapi
+
+	modImplementation libs.surveyor
+
+	modCompileOnly name: 'factions-mc1.20.1-2.5.1'
+}
+
+processResources {
+	final Map<String, String> meta = [
+		version       : version,
+		modId         : modId,
+		modName       : modName,
+		modDescription: modDescription,
+		license       : license,
+		authors       : authors,
+		mc            : libs.versions.mc.get(),
+		fl            : libs.versions.fl.get(),
+		fapi          : libs.versions.fapi.get(),
+		surveyor      : libs.versions.surveyor.get(),
+		factions      : libs.versions.factions.get(),
+	]
+	inputs.properties meta
+	filesMatching("*.mod.json") { expand(meta) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.encoding = "UTF-8"
+	it.options.release = 17
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${base.archivesName.get()}" }
+	}
+}

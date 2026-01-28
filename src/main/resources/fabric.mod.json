@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "${modId}",
+	"version": "${version}",
+	"name": "${modName}",
+	"description": "${modDescription}",
+	"authors": [
+		"${authors}"
+	],
+	"contact": {
+		"sources": "https://github.com/arona74/SurveyorFactions"
+	},
+	"license": "${license}",
+	"icon": "assets/${modId}/icon.png",
+	"environment": "*",
+	"depends": {
+		"minecraft": ">=${mc}",
+		"fabricloader": ">=${fl}",
+		"fabric-api": ">=${fapi}",
+		"surveyor": ">=${surveyor}",
+		"factions": ">=${factions}"
+	},
+	"entrypoints": {
+		"main": [
+			"io.arona74.surveyorfactions.SurveyorFactions"
+		],
+		"client": [
+			"io.arona74.surveyorfactions.client.SurveyorFactionsClient"
+		]
+	}
+}

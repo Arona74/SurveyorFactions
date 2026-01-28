@@ -1,0 +1,20 @@
+[versions]
+loom = "1.13.+"
+
+mc = "1.20.1"
+fl = "0.16.14"
+yarn = "1.20.1+build.10"
+fapi = "0.92.2+1.20.1"
+factions = "2.5.1"
+surveyor = "1.1.2+1.20"
+
+[plugins]
+loom = { id = "fabric-loom", version.ref = "loom" }
+
+[libraries]
+mc = { group = "mojang", name = "minecraft", version.ref = "mc" }
+fl = { group = "net.fabricmc", name = "fabric-loader", version.ref = "fl" }
+yarn = { group = "net.fabricmc", name = "yarn", version.ref = "yarn" }
+fapi = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.ref = "fapi" }
+
+surveyor = { group = "folk.sisby", name = "surveyor", version.ref = "surveyor" }
